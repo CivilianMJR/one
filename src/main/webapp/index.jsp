@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ed">
+  <meta name="theme-color" content="#f7f7ff">
   <meta name="description" content="Discover thoughtful essentials, everyday favourites and little luxuries at NexusShop.">
   <title>NexusShop — Thoughtful finds for everyday living</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,16 +13,19 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #20221f;
-      --muted: #777c73;
-      --paper: #f6f3ed;
-      --surface: #fffefa;
-      --line: #e8e4da;
-      --brand: #c65e43;
-      --brand-dark: #a94730;
-      --accent: #e8bc78;
-      --green: #dfe8dc;
-      --shadow: 0 18px 50px rgba(35, 38, 32, .09);
+      --ink: #19213d;
+      --muted: #737b96;
+      --paper: #f7f7ff;
+      --surface: #ffffff;
+      --line: #e7e7f3;
+      --brand: #6858e8;
+      --brand-dark: #5041cb;
+      --accent: #ffca58;
+      --green: #c9f4e7;
+      --coral: #ff796f;
+      --sky: #8bd4ff;
+      --pink: #ffb8d2;
+      --shadow: 0 18px 48px rgba(48, 43, 105, .12);
       --max: 1280px;
     }
 
@@ -157,7 +160,7 @@
       grid-template-columns: .92fr 1.08fr;
       overflow: hidden;
       border-radius: 30px;
-      background: #e9e7dd;
+      background: linear-gradient(135deg, #e4e0ff 0%, #e4f8f3 55%, #fff0e8 100%);
     }
     .hero-copy {
       display: flex;
@@ -199,7 +202,7 @@
     .primary:hover { background: var(--brand-dark); }
     .hero-footnote { margin-top: 28px; color: #777d73; font-size: 9px; }
     .hero-footnote strong { color: var(--ink); }
-    .hero-visual { min-height: 535px; position: relative; background: #d6d1c4; }
+    .hero-visual { min-height: 535px; position: relative; background: #d9d4ff; }
     .hero-visual > img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
     .hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,25,21,.05), rgba(20,25,21,.02) 65%, rgba(20,25,21,.13)); pointer-events: none; }
     .floating-note {
@@ -377,15 +380,18 @@
 
     html[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #f1f2ee;
-      --muted: #a3aa9f;
-      --paper: #121713;
-      --surface: #1b221d;
-      --line: #303a32;
-      --brand: #ed8062;
-      --brand-dark: #d96b50;
-      --accent: #e8bc78;
-      --shadow: 0 18px 50px rgba(0,0,0,.27);
+      --ink: #f2f1ff;
+      --muted: #a8acc8;
+      --paper: #111426;
+      --surface: #1b2039;
+      --line: #303653;
+      --brand: #a69aff;
+      --brand-dark: #8b7cf2;
+      --accent: #ffd36f;
+      --coral: #ff8c83;
+      --sky: #8bd4ff;
+      --pink: #ffb8d2;
+      --shadow: 0 18px 50px rgba(0,0,0,.30);
     }
     html[data-theme="dark"] body { background: var(--paper); color: var(--ink); }
     html[data-theme="dark"] .site-header { background: rgba(18,23,19,.93); border-color: #ffffff12; }
@@ -513,6 +519,230 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+
+    /* ── NexusShop color + layout refresh ───────────────────────────── */
+    body { background-image: radial-gradient(circle at 8% 18%, rgba(196, 185, 255, .16), transparent 25%), radial-gradient(circle at 92% 44%, rgba(146, 225, 215, .13), transparent 25%); }
+    .announcement { background: linear-gradient(90deg, #25235f, #6552dc 48%, #9b55c8); letter-spacing: .14em; }
+    .announcement strong { color: #ffdb79; }
+    .site-header { background: rgba(247,247,255,.91); border-bottom-color: rgba(104,88,232,.12); }
+    .brand-mark { border-radius: 13px; background: linear-gradient(145deg, #7564f0, #ff7d87); box-shadow: 0 7px 18px rgba(104,88,232,.24); }
+    .main-nav { padding: 10px 17px; border: 1px solid rgba(104,88,232,.10); border-radius: 30px; background: rgba(255,255,255,.62); }
+    .main-nav a { color: #59617e; }
+    .search-box, .icon-btn { border-color: #e5e3f4; box-shadow: 0 5px 18px rgba(49,43,110,.04); }
+    .icon-btn:hover { border-color: var(--brand); background: var(--brand); }
+    .hero { position: relative; isolation: isolate; min-height: 560px; border: 1px solid rgba(104,88,232,.10); border-radius: 34px; background: linear-gradient(130deg, #e7e4ff 0%, #def7f0 58%, #fff0e7 100%); box-shadow: 0 22px 65px rgba(69,61,153,.11); }
+    .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 260px; height: 260px; top: -145px; left: 38%; background: rgba(255,255,255,.44); }
+    .hero::after { width: 190px; height: 190px; bottom: -120px; left: 42%; background: rgba(255,187,210,.32); }
+    .hero-copy { position: relative; z-index: 2; padding-left: clamp(34px, 6vw, 84px); }
+    .eyebrow, .kicker { display: inline-flex; align-items: center; gap: 7px; color: #6553dd; }
+    .eyebrow::before { content: "✦"; color: #ff796f; font-size: 14px; }
+    .hero h1 { letter-spacing: -4.7px; }
+    .hero h1 span { color: #6956e8; background: linear-gradient(90deg, #6554df, #ec6f9e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy p { color: #626b87; }
+    .primary { background: linear-gradient(110deg, #6555e5, #8c59df); box-shadow: 0 10px 22px rgba(104,88,232,.22); }
+    .primary:hover { background: linear-gradient(110deg, #5141cb, #7844cd); }
+    .hero-visual { min-height: 560px; margin: 13px 13px 13px 0; overflow: hidden; border-radius: 26px; background: #c9c2ff; }
+    .hero-visual > img { border-radius: inherit; }
+    .hero-visual::after { background: linear-gradient(90deg, rgba(34,28,90,.03), rgba(34,28,90,.02) 55%, rgba(34,28,90,.17)); }
+    .floating-note { right: 22px; bottom: 22px; border: 1px solid rgba(255,255,255,.72); border-radius: 18px; background: rgba(255,255,255,.91); }
+    .floating-note small { color: #6956e8; }
+    .hero-sticker { position: absolute; z-index: 3; top: 34px; left: 30px; width: 92px; height: 92px; display: grid; align-content: center; justify-items: center; gap: 3px; border: 5px solid rgba(255,255,255,.65); border-radius: 50%; background: #ffcc5c; color: #35285c; text-align: center; transform: rotate(-10deg); box-shadow: 0 12px 28px rgba(30,26,70,.16); }
+    .hero-sticker i { font-size: 17px; }
+    .hero-sticker span { font-size: 8px; font-weight: 900; line-height: 1.25; text-transform: uppercase; }
+    .trust-strip { margin-top: 23px; padding: 17px 10px; border: 1px solid #e9e7f5; border-radius: 18px; background: rgba(255,255,255,.74); box-shadow: 0 8px 26px rgba(49,43,110,.04); }
+    .trust-item { border-color: #eeedf7; }
+    .trust-item i { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: #f0edff; color: #6d5be8; }
+    .trust-item:nth-child(2) i { background: #e4f8f1; color: #299b7b; }
+    .trust-item:nth-child(3) i { background: #fff1d8; color: #d18a23; }
+    .trust-item:nth-child(4) i { background: #ffe9ef; color: #df648b; }
+    .section { padding: 72px 0; }
+    .section-head { margin-bottom: 29px; }
+    .section h2 { letter-spacing: -1.8px; }
+    .kicker { padding: 6px 10px; border-radius: 30px; background: #efedff; font-size: 8px; letter-spacing: .14em; }
+    .text-link { color: #6454df; }
+    .category-grid { gap: 14px; }
+    .category-card { min-height: 158px; border: 1px solid transparent; border-radius: 20px; box-shadow: 0 8px 24px rgba(49,43,110,.045); }
+    .category-card:hover { transform: translateY(-6px); border-color: rgba(104,88,232,.22); box-shadow: 0 15px 32px rgba(49,43,110,.12); }
+    .category-card:nth-child(1) { background: #fff0f1; }
+    .category-card:nth-child(2) { background: #eaf4ff; }
+    .category-card:nth-child(3) { background: #f2edff; }
+    .category-card:nth-child(4) { background: #e7f8f0; }
+    .category-card:nth-child(5) { background: #fff4df; }
+    .category-card:nth-child(6) { background: #ffedf5; }
+    .category-icon { width: 48px; height: 48px; border-radius: 16px; background: rgba(255,255,255,.72); color: #6858e8; }
+    .category-card:nth-child(1) .category-icon { color: #e66c83; }
+    .category-card:nth-child(2) .category-icon { color: #3d8dc9; }
+    .category-card:nth-child(3) .category-icon { color: #8a63d9; }
+    .category-card:nth-child(4) .category-icon { color: #299b7b; }
+    .category-card:nth-child(5) .category-icon { color: #c48b28; }
+    .category-card:nth-child(6) .category-icon { color: #d95c92; }
+    .category-card strong { font-size: 12px; }
+    .mood-section { position: relative; overflow: hidden; background: linear-gradient(135deg, #f0efff 0%, #f4fbff 52%, #f0fbf5 100%); }
+    .mood-section::before { content: ""; position: absolute; width: 300px; height: 300px; top: -180px; right: 4%; border-radius: 50%; background: rgba(255,255,255,.65); }
+    .mood-section .container { position: relative; }
+    .mood-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: repeat(2, 205px); gap: 14px; }
+    .mood-card { position: relative; isolation: isolate; overflow: hidden; min-height: 190px; border-radius: 22px; background: #d9d6f9; color: #fff; box-shadow: 0 13px 30px rgba(48,43,105,.10); }
+    .mood-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .mood-card::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(21,22,52,.04) 5%, rgba(21,22,52,.78) 100%); }
+    .mood-card:hover img { transform: scale(1.06); }
+    .mood-card > div { position: absolute; left: 22px; right: 18px; bottom: 20px; }
+    .mood-card h3 { margin: 0 0 8px; font: 800 25px/1.06 Manrope, sans-serif; letter-spacing: -1px; }
+    .mood-card div span { font-size: 9px; font-weight: 800; }
+    .mood-tag { position: absolute; top: 16px; left: 17px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.32); border-radius: 20px; background: rgba(255,255,255,.16); color: #fff; font-size: 7px; font-weight: 800; letter-spacing: .13em; backdrop-filter: blur(10px); }
+    .mood-fashion { grid-row: 1 / span 2; }
+    .mood-fashion h3 { font-size: 34px; }
+    .mood-gifts { grid-column: 2 / span 2; }
+    .shop-section { padding-top: 63px; background: linear-gradient(180deg, rgba(239,237,255,.65), rgba(247,247,255,0) 28%); }
+    .shop-layout { grid-template-columns: 220px minmax(0,1fr); gap: 24px; }
+    .filter-panel { top: 105px; border: 1px solid #e7e5f5; border-radius: 20px; box-shadow: 0 12px 30px rgba(49,43,110,.055); }
+    .filter-panel h3 { font-size: 15px; }
+    .filter-option { border-radius: 10px; }
+    .filter-option:hover, .filter-option.active { background: #f0edff; color: #6554df; }
+    .filter-note { background: linear-gradient(135deg, #fff1f3, #f0edff); color: #6e6487; }
+    .filter-note i { color: #e66c83; }
+    .shop-heading h2 { font-size: 26px; }
+    .layout-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    .layout-btn { width: 31px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #8b90a7; font-size: 11px; }
+    .layout-btn.active { background: #efedff; color: #6554df; }
+    .sort-select { min-height: 38px; border-radius: 12px; }
+    .filter-chip { border-radius: 20px; }
+    .filter-chip.active, .filter-chip:hover { border-color: #6554df; background: #6554df; }
+    .products-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; }
+    .product-card { border: 1px solid #ebe9f5; border-radius: 19px; box-shadow: 0 8px 22px rgba(49,43,110,.045); }
+    .product-card:hover { box-shadow: 0 17px 34px rgba(49,43,110,.13); }
+    .product-image { height: 235px; background: #f0eff9; }
+    .product-tag { background: #fff; color: #4e5470; box-shadow: 0 4px 12px rgba(0,0,0,.07); }
+    .product-tag.sale { background: #ff786f; }
+    .wish-btn { box-shadow: 0 4px 13px rgba(0,0,0,.09); }
+    .wish-btn.on { color: #ee6689; }
+    .product-info { padding: 15px; }
+    .product-category { color: #857eae; }
+    .product-name { font-size: 12px; }
+    .price { color: #25294d; }
+    .add-btn { min-height: 38px; border-color: #e8e5f7; border-radius: 11px; background: #f2f0ff; color: #5e4fd2; }
+    .add-btn:hover { border-color: #6554df; background: #6554df; color: #fff; }
+    .products-grid.list-view { grid-template-columns: 1fr; gap: 12px; }
+    .products-grid.list-view .product-card { display: grid; grid-template-columns: 190px minmax(0,1fr); align-items: stretch; }
+    .products-grid.list-view .product-image { height: 190px; }
+    .products-grid.list-view .product-info { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; column-gap: 18px; row-gap: 5px; padding: 20px 24px; }
+    .products-grid.list-view .product-category, .products-grid.list-view .product-name, .products-grid.list-view .rating { grid-column: 1; }
+    .products-grid.list-view .price-row { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; margin: 0; }
+    .products-grid.list-view .add-btn { grid-column: 2; grid-row: 3 / span 2; width: 150px; justify-self: end; margin: 0; }
+    .editorial-grid { grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .editorial-card { height: 335px; border-radius: 23px; box-shadow: 0 15px 35px rgba(49,43,110,.09); }
+    .editorial-card:first-child { transform: translateY(10px); }
+    .editorial-copy h3 { font-size: 29px; }
+    .deal-banner { min-height: 390px; border: 1px solid rgba(239,105,139,.12); border-radius: 27px; background: linear-gradient(125deg, #ffe8ed, #f1eaff 62%, #e4f8f2); box-shadow: 0 18px 44px rgba(49,43,110,.08); }
+    .deal-copy p { color: #69718b; }
+    .deal-price { color: #28264e; }
+    .time-box { border: 1px solid rgba(104,88,232,.08); background: rgba(255,255,255,.82); }
+    .time-box b { color: #5f50d6; }
+    .deal-photo { min-height: 390px; padding: 12px; }
+    .deal-photo img { border-radius: 19px; }
+    .review-card { border: 1px solid #eae8f5; border-radius: 19px; box-shadow: 0 8px 22px rgba(49,43,110,.04); }
+    .review-card:nth-child(1) { background: linear-gradient(145deg, #fff0f2, #fff); }
+    .review-card:nth-child(2) { background: linear-gradient(145deg, #eaf5ff, #fff); }
+    .review-card:nth-child(3) { background: linear-gradient(145deg, #edfbf4, #fff); }
+    .review-card blockquote { color: #626b86; }
+    .newsletter { position: relative; overflow: hidden; border-radius: 27px; background: linear-gradient(110deg, #29245f, #6150d4 58%, #a34eae); box-shadow: 0 20px 45px rgba(72,58,174,.20); }
+    .newsletter::after { content: "✦"; position: absolute; top: -44px; right: 31%; color: rgba(255,255,255,.09); font-size: 210px; pointer-events: none; }
+    .newsletter .kicker { background: rgba(255,255,255,.13); color: #ffe18e; }
+    .newsletter-form input { border-color: rgba(255,255,255,.25); background: rgba(20,19,61,.28); }
+    footer { margin-top: 42px; padding-top: 62px; border-top: 1px solid #e8e6f5; background: linear-gradient(180deg, rgba(239,237,255,.45), transparent); }
+    .footer-col a:hover { color: #6554df; }
+    .toast { border: 1px solid rgba(255,255,255,.13); background: #262257; box-shadow: 0 14px 35px rgba(31,27,86,.24); }
+
+    html[data-theme="dark"] body { background-image: radial-gradient(circle at 8% 18%, rgba(109,91,232,.12), transparent 25%), radial-gradient(circle at 92% 44%, rgba(48,150,132,.10), transparent 25%); }
+    html[data-theme="dark"] .site-header { background: rgba(17,20,38,.92); }
+    html[data-theme="dark"] .main-nav { border-color: #343858; background: rgba(29,33,59,.8); }
+    html[data-theme="dark"] .main-nav a { color: #c4c7df; }
+    html[data-theme="dark"] .hero { background: linear-gradient(130deg, #29254d 0%, #1e3c41 58%, #48313e 100%); border-color: #35375b; }
+    html[data-theme="dark"] .hero-copy p { color: #c2c6df; }
+    html[data-theme="dark"] .hero-footnote { color: #aeb3d0; }
+    html[data-theme="dark"] .hero-footnote strong { color: #f4f2ff; }
+    html[data-theme="dark"] .hero-visual { background: #302a63; }
+    html[data-theme="dark"] .floating-note { background: rgba(27,32,57,.93); border-color: #4a4c70; }
+    html[data-theme="dark"] .floating-note span { color: #b5bad3; }
+    html[data-theme="dark"] .trust-strip { border-color: var(--line); background: #1b2039; }
+    html[data-theme="dark"] .trust-item { border-color: var(--line); }
+    html[data-theme="dark"] .mood-section { background: linear-gradient(135deg, #1c2040, #1b2b3a 52%, #1b3534); }
+    html[data-theme="dark"] .kicker { background: #29264d; color: #b6aaff; }
+    html[data-theme="dark"] .category-card:nth-child(1) { background: #402b42; }
+    html[data-theme="dark"] .category-card:nth-child(2) { background: #243c55; }
+    html[data-theme="dark"] .category-card:nth-child(3) { background: #342b50; }
+    html[data-theme="dark"] .category-card:nth-child(4) { background: #21433e; }
+    html[data-theme="dark"] .category-card:nth-child(5) { background: #4a3b29; }
+    html[data-theme="dark"] .category-card:nth-child(6) { background: #492b40; }
+    html[data-theme="dark"] .category-icon { background: rgba(255,255,255,.09); }
+    html[data-theme="dark"] .shop-section { background: linear-gradient(180deg, rgba(46,41,88,.22), transparent 28%); }
+    html[data-theme="dark"] .filter-note { background: #302b50; color: #c7c2e2; }
+    html[data-theme="dark"] .filter-option:hover, html[data-theme="dark"] .filter-option.active { background: #302b50; color: #c1b7ff; }
+    html[data-theme="dark"] .layout-switch { background: var(--surface); border-color: var(--line); }
+    html[data-theme="dark"] .layout-btn.active { background: #35305e; color: #c0b5ff; }
+    html[data-theme="dark"] .product-card { border-color: #303653; }
+    html[data-theme="dark"] .product-image { background: #252b48; }
+    html[data-theme="dark"] .product-tag { background: #303653; color: #f2f1ff; }
+    html[data-theme="dark"] .price { color: #f2f1ff; }
+    html[data-theme="dark"] .add-btn { background: #302c55; border-color: #45406d; color: #c5bbff; }
+    html[data-theme="dark"] .add-btn:hover { background: #7667ed; color: #fff; }
+    html[data-theme="dark"] .deal-banner { background: linear-gradient(125deg, #412c47, #302b54 62%, #21433f); }
+    html[data-theme="dark"] .deal-copy p { color: #c4c7df; }
+    html[data-theme="dark"] .deal-price { color: #f5f2ff; }
+    html[data-theme="dark"] .time-box { background: #302c55; }
+    html[data-theme="dark"] .time-box b { color: #d2caff; }
+    html[data-theme="dark"] .review-card:nth-child(1) { background: linear-gradient(145deg, #3d293f, #1b2039); }
+    html[data-theme="dark"] .review-card:nth-child(2) { background: linear-gradient(145deg, #223b55, #1b2039); }
+    html[data-theme="dark"] .review-card:nth-child(3) { background: linear-gradient(145deg, #204137, #1b2039); }
+    html[data-theme="dark"] .review-card blockquote { color: #c4c7df; }
+    html[data-theme="dark"] footer { border-color: var(--line); background: linear-gradient(180deg, rgba(46,41,88,.18), transparent); }
+
+    @media (max-width: 1080px) {
+      .mood-grid { grid-template-rows: repeat(2, 175px); }
+      .products-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 760px) {
+      .hero { border-radius: 23px; }
+      .hero-copy { min-height: 380px; padding: 40px 26px 29px; }
+      .hero h1 { letter-spacing: -2.8px; }
+      .hero-visual { min-height: 285px; margin: 0 10px 10px; border-radius: 17px; }
+      .hero-sticker { top: 18px; left: 18px; width: 75px; height: 75px; border-width: 4px; }
+      .hero-sticker i { font-size: 14px; }
+      .hero-sticker span { font-size: 7px; }
+      .trust-strip { padding: 9px; }
+      .mood-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 170px 170px; gap: 9px; }
+      .mood-fashion { grid-column: 1 / -1; grid-row: auto; }
+      .mood-tech, .mood-home { min-height: 170px; }
+      .mood-gifts { grid-column: 1 / -1; }
+      .mood-card { border-radius: 17px; }
+      .mood-card > div { left: 15px; bottom: 15px; }
+      .mood-card h3 { font-size: 20px; }
+      .mood-fashion h3 { font-size: 27px; }
+      .mood-tag { top: 11px; left: 12px; font-size: 6px; }
+      .category-card { min-height: 130px; }
+      .shop-heading { flex-wrap: wrap; }
+      .shop-controls { width: 100%; justify-content: space-between; }
+      .products-grid.list-view .product-card { grid-template-columns: 112px minmax(0,1fr); }
+      .products-grid.list-view .product-image { height: 100%; min-height: 170px; }
+      .products-grid.list-view .product-info { display: block; padding: 12px; }
+      .products-grid.list-view .product-name { white-space: normal; }
+      .products-grid.list-view .price-row { justify-content: flex-start; margin-top: 7px; }
+      .products-grid.list-view .add-btn { width: 100%; margin-top: 9px; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .editorial-card:first-child { transform: none; }
+      .editorial-card { height: 245px; }
+      .deal-photo { min-height: 245px; padding: 9px; }
+      .deal-photo img { border-radius: 15px; }
+    }
+    @media (max-width: 390px) {
+      .mood-grid { grid-template-rows: 215px 155px 155px; }
+      .mood-card h3 { font-size: 18px; }
+      .mood-fashion h3 { font-size: 25px; }
+      .products-grid.list-view .product-card { grid-template-columns: 96px minmax(0,1fr); }
+      .products-grid.list-view .product-image { min-height: 180px; }
+    }
+
   </style>
 </head>
 <body>
@@ -543,14 +773,15 @@
         <div class="hero">
           <div class="hero-copy">
             <span class="eyebrow">THE GOOD THINGS EDIT · 2026</span>
-            <h1>Find your<br>next <span>favourite.</span></h1>
-            <p>Thoughtful finds, everyday icons and little luxuries. Discover pieces that make the everyday feel a little more special.</p>
+            <h1>Make every day<br>a little more <span>colorful.</span></h1>
+            <p>Meet your next everyday favourite. Explore feel-good essentials, playful details and clever finds picked to brighten your routine.</p>
             <a class="btn primary" href="#products">Explore the collection <i class="fa-solid fa-arrow-right"></i></a>
             <div class="hero-footnote">✦ &nbsp; A community of <strong>12k+ happy shoppers</strong></div>
           </div>
           <div class="hero-visual">
             <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=88" alt="A curated fashion collection" fetchpriority="high">
-            <div class="floating-note"><small>Made for your everyday</small><strong>Good things, found.</strong><span>Little details. Big joy.</span></div>
+            <div class="floating-note"><small>Curated for you</small><strong>Color your everyday.</strong><span>Fresh finds. Feel-good prices.</span></div>
+            <div class="hero-sticker"><i class="fa-solid fa-sparkles"></i><span>Find your<br>happy place</span></div>
           </div>
         </div>
       </div>
@@ -564,6 +795,33 @@
         <div class="trust-item"><i class="fa-solid fa-headset"></i><div><strong>Here to help</strong><small>Friendly customer care</small></div></div>
       </div>
     </div>
+
+    <section class="mood-section section" id="moods">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker">A FRESH WAY TO DISCOVER</span><h2>Shop a little differently.</h2><p class="sub">Pick a mood and find something that feels like you.</p></div>
+          <a class="text-link" href="#products">Browse everything <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="mood-grid">
+          <a class="mood-card mood-fashion" href="#products">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85" alt="Colorful everyday fashion" loading="lazy">
+            <span class="mood-tag">THE STYLE MOOD</span><div><h3>Wear your<br>own kind of cool.</h3><span>Explore fashion <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+          </a>
+          <a class="mood-card mood-tech" href="#products">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85" alt="Modern technology accessories" loading="lazy">
+            <span class="mood-tag">SMARTER DAYS</span><div><h3>Tech that clicks.</h3><span>Explore tech <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+          </a>
+          <a class="mood-card mood-home" href="#products">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Warm and colorful home decor" loading="lazy">
+            <span class="mood-tag">THE HOME MOOD</span><div><h3>Make space<br>for cozy.</h3><span>Explore home <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+          </a>
+          <a class="mood-card mood-gifts" href="#products">
+            <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1100&q=85" alt="Thoughtfully wrapped gifts" loading="lazy">
+            <span class="mood-tag">LITTLE SURPRISES</span><div><h3>Good things<br>to give.</h3><span>Find a gift <i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="categories">
       <div class="container">
@@ -580,11 +838,13 @@
             <h3>Browse the edit</h3>
             <span class="filter-label">Categories</span>
             <div class="filter-list" id="sidebarFilters">
-              <button class="filter-option active" data-filter="All">All finds <small>08</small></button>
+              <button class="filter-option active" data-filter="All">All finds <small>10</small></button>
               <button class="filter-option" data-filter="Fashion">Fashion <small>02</small></button>
               <button class="filter-option" data-filter="Tech">Tech <small>02</small></button>
               <button class="filter-option" data-filter="Accessories">Accessories <small>01</small></button>
               <button class="filter-option" data-filter="Home">Home <small>03</small></button>
+              <button class="filter-option" data-filter="Beauty">Beauty <small>01</small></button>
+              <button class="filter-option" data-filter="Gifts">Gifts <small>01</small></button>
             </div>
             <div class="filter-divider"></div>
             <div class="filter-note"><i class="fa-regular fa-heart"></i> Save the pieces you love. Your wishlist is just one tap away.</div>
@@ -592,7 +852,13 @@
           <div class="shop-main">
             <div class="shop-heading">
               <div><h2 id="productHeading">All the good things</h2><p id="productSubheading">A few favourites worth getting to know.</p></div>
-              <div class="shop-controls"><select class="sort-select" id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+              <div class="shop-controls">
+                <div class="layout-switch" role="group" aria-label="Product layout">
+                  <button class="layout-btn active" id="gridView" type="button" aria-label="Grid view" aria-pressed="true"><i class="fa-solid fa-grip"></i></button>
+                  <button class="layout-btn" id="listView" type="button" aria-label="List view" aria-pressed="false"><i class="fa-solid fa-list"></i></button>
+                </div>
+                <select class="sort-select" id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select>
+              </div>
             </div>
             <div class="active-filters" id="filters">
               <button class="filter-chip active" data-filter="All">All finds</button>
@@ -600,6 +866,8 @@
               <button class="filter-chip" data-filter="Tech">Tech</button>
               <button class="filter-chip" data-filter="Accessories">Accessories</button>
               <button class="filter-chip" data-filter="Home">Home</button>
+              <button class="filter-chip" data-filter="Beauty">Beauty</button>
+              <button class="filter-chip" data-filter="Gifts">Gifts</button>
             </div>
             <div class="products-grid" id="productGrid" aria-live="polite"></div>
           </div>
@@ -677,7 +945,9 @@
       { id: 5, name: "Sculpted Desk Lamp", category: "Home", price: 64, old: 82, rating: 4.6, reviews: 58, tag: "SALE", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85" },
       { id: 6, name: "Modern Timepiece", category: "Accessories", price: 125, old: 159, rating: 4.8, reviews: 87, tag: "LIMITED", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" },
       { id: 7, name: "Compact Instant Camera", category: "Tech", price: 99, old: 129, rating: 4.7, reviews: 103, tag: "TRENDING", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85" },
-      { id: 8, name: "Soft Knit Weekend Throw", category: "Home", price: 48, old: 65, rating: 4.9, reviews: 142, tag: "", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" }
+      { id: 8, name: "Soft Knit Weekend Throw", category: "Home", price: 48, old: 65, rating: 4.9, reviews: 142, tag: "", image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85" },
+      { id: 9, name: "Glow Ritual Skincare Set", category: "Beauty", price: 42, old: 58, rating: 4.8, reviews: 64, tag: "JUST IN", image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85" },
+      { id: 10, name: "The Little Joy Gift Box", category: "Gifts", price: 36, old: 45, rating: 4.9, reviews: 91, tag: "GIFT PICK", image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85" }
     ];
 
     const categories = [
@@ -708,7 +978,7 @@
 
     function renderCategories() {
       document.getElementById("categoryGrid").innerHTML = categories.map(category => `
-        <button class="category-card" type="button" data-category="${category[0]}">
+        <button class="category-card category-${category[0].toLowerCase()}" type="button" data-category="${category[0]}">
           <span class="category-icon"><i class="fa-solid ${category[1]}"></i></span>
           <span><strong>${category[0]}</strong><small>${category[2]}</small></span>
         </button>
@@ -817,6 +1087,18 @@
       }
     });
     document.getElementById("sortSelect").addEventListener("change", renderProducts);
+
+    function setProductView(view) {
+      const isList = view === "list";
+      grid.classList.toggle("list-view", isList);
+      document.getElementById("gridView").classList.toggle("active", !isList);
+      document.getElementById("listView").classList.toggle("active", isList);
+      document.getElementById("gridView").setAttribute("aria-pressed", String(!isList));
+      document.getElementById("listView").setAttribute("aria-pressed", String(isList));
+    }
+    document.getElementById("gridView").addEventListener("click", () => setProductView("grid"));
+    document.getElementById("listView").addEventListener("click", () => setProductView("list"));
+
     document.getElementById("clearFilters").addEventListener("click", () => {
       search.value = "";
       setFilter("All");
@@ -887,7 +1169,7 @@
       themeToggle.innerHTML = `<i class="fa-solid ${isDark ? "fa-sun" : "fa-moon"}"></i>`;
       themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
       themeToggle.title = isDark ? "Switch to light theme" : "Switch to dark theme";
-      document.querySelector('meta[name="theme-color"]').content = isDark ? "#121713" : "#f6f3ed";
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#111426" : "#f7f7ff";
     }
     applyTheme(savedTheme || preferredTheme);
     themeToggle.addEventListener("click", () => {
